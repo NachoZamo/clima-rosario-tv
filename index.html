@@ -47,15 +47,7 @@
     gap:16px;
   }
 
-  /* weather icons: color-coded by condition */
-  .wicon{ color:#eef5fc; stroke-width:1.9; }
-  .wicon[data-w="sun"]{ color:#ffc94d; }
-  .wicon[data-w="moon"]{ color:#ffe9a8; }
-  .wicon[data-w="sun-cloud"], .wicon[data-w="moon-cloud"], .wicon[data-w="cloud"]{ color:#eef5fc; }
-  .wicon[data-w="fog"]{ color:#c3d0de; }
-  .wicon[data-w="drizzle"], .wicon[data-w="rain"], .wicon[data-w="rain-heavy"]{ color:#eef5fc; }
-  .wicon[data-w="snow"]{ color:#ffffff; }
-  .wicon[data-w="storm"]{ color:#eef5fc; }
+  .wicon{ display:block; object-fit:contain; }
 
   /* ---------- header ---------- */
   header{
@@ -306,54 +298,6 @@
 </head>
 <body>
 
-<!-- icon defs -->
-<svg style="position:absolute;width:0;height:0" aria-hidden="true">
-<defs>
-  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-    <circle cx="12" cy="12" r="4.6"/>
-    <path d="M12 2v2.4M12 19.6V22M4.2 12H2M22 12h-2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>
-  </symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M20 14.6A8.6 8.6 0 1 1 9.4 4a7 7 0 0 0 10.6 10.6z"/>
-  </symbol>
-  <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-    <path d="M7 18.5a4.3 4.3 0 0 1-.7-8.55 5.3 5.3 0 0 1 10.2-1.8A4.4 4.4 0 0 1 17.3 18.5H7z"/>
-  </symbol>
-  <symbol id="i-sun-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="8.3" cy="7.3" r="3.3" stroke="#ffc94d" stroke-width="1.8"/>
-    <path d="M8.3 2.2v1.4M4.9 4l1 1M2.6 7.3H4M12.6 7.3H14" stroke="#ffc94d" stroke-width="1.6"/>
-    <path d="M8.6 19.5a4.3 4.3 0 0 1-.6-8.55 5.3 5.3 0 0 1 10.1-1.9A4.4 4.4 0 0 1 18.9 19.5H8.6z"/>
-  </symbol>
-  <symbol id="i-moon-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-    <path d="M9.2 3.6a4.6 4.6 0 1 0 4 6.9 3.7 3.7 0 0 1-4-6.9z" fill="#ffe9a8" stroke="none"/>
-    <path d="M8.6 19.5a4.3 4.3 0 0 1-.6-8.55 5.3 5.3 0 0 1 10.1-1.9A4.4 4.4 0 0 1 18.9 19.5H8.6z"/>
-  </symbol>
-  <symbol id="i-fog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-    <path d="M6.5 15a4 4 0 0 1-.4-7.98A5 5 0 0 1 15.7 6" stroke-linejoin="round"/>
-    <path d="M4 17.5h16M6 20.5h12"/>
-  </symbol>
-  <symbol id="i-drizzle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M7 14.5a4.3 4.3 0 0 1-.7-8.55 5.3 5.3 0 0 1 10.2-1.8A4.4 4.4 0 0 1 17.3 14.5H7z"/>
-    <path d="M8.5 18v1.8M12 18v1.8M15.5 18v1.8" stroke="#8fd8ff" stroke-width="2.2"/>
-  </symbol>
-  <symbol id="i-rain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M7 13.5a4.3 4.3 0 0 1-.7-8.55A5.3 5.3 0 0 1 16.5 3.15 4.4 4.4 0 0 1 17.3 13.5H7z"/>
-    <path d="M8 17.2l-1.4 3M12.5 17.2l-1.4 3M17 17.2l-1.4 3" stroke="#4fc3ff" stroke-width="2.4"/>
-  </symbol>
-  <symbol id="i-rain-heavy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M7 12.5a4.3 4.3 0 0 1-.7-8.55A5.3 5.3 0 0 1 16.5 2.15 4.4 4.4 0 0 1 17.3 12.5H7z"/>
-    <path d="M6.5 16l-1.6 3.4M10.7 16l-1.6 3.4M14.9 16l-1.6 3.4M19.1 16l-1.6 3.4" stroke="#2aa8ff" stroke-width="2.4"/>
-  </symbol>
-  <symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M7 13.5a4.3 4.3 0 0 1-.7-8.55A5.3 5.3 0 0 1 16.5 3.15 4.4 4.4 0 0 1 17.3 13.5H7z"/>
-    <path d="M8 18.4v3.2M6.5 19.2l3 1.6M10.5 19.2l-3 1.6M15.5 17.9v3.2M14 18.7l3 1.6M18 18.7l-3 1.6" stroke="#b9e6ff" stroke-width="1.7"/>
-  </symbol>
-  <symbol id="i-storm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M7 12.5a4.3 4.3 0 0 1-.7-8.55A5.3 5.3 0 0 1 16.5 2.15 4.4 4.4 0 0 1 17.3 12.5H7z"/>
-    <path d="M13 15l-3.2 4.6h2.6L10.6 23" stroke="#ffd23f" stroke-width="2.2"/>
-  </symbol>
-</defs>
-</svg>
 
 <header>
   <div class="brand">
@@ -372,7 +316,7 @@
 <main>
   <div class="col-today">
     <div class="current" id="currentBlock">
-      <svg class="wicon"><use id="curIconUse" href="#i-sun"></use></svg>
+      <img class="wicon" id="curIcon" src="iconos/despejado-dia.svg" alt="">
       <div class="temp-block">
         <span class="temp" id="curTemp">--</span><span class="deg">°C</span>
       </div>
@@ -477,29 +421,26 @@
     "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,moonrise,moonset,moon_phase" +
     "&timezone=" + encodeURIComponent(TZ) + "&forecast_days=7&wind_speed_unit=kmh";
 
+  // [archivo en /iconos, etiqueta, tiene variante dia/noche]
   var WMAP = {
-    0:['sun','Despejado'], 1:['sun-cloud','Mayormente despejado'], 2:['sun-cloud','Parcialmente nublado'],
-    3:['cloud','Nublado'], 45:['fog','Niebla'], 48:['fog','Niebla escarchada'],
-    51:['drizzle','Llovizna débil'], 53:['drizzle','Llovizna'], 55:['drizzle','Llovizna intensa'],
-    56:['drizzle','Llovizna helada'], 57:['drizzle','Llovizna helada intensa'],
-    61:['rain','Lluvia débil'], 63:['rain','Lluvia'], 65:['rain-heavy','Lluvia intensa'],
-    66:['rain','Lluvia helada'], 67:['rain-heavy','Lluvia helada intensa'],
-    71:['snow','Nieve débil'], 73:['snow','Nieve'], 75:['snow','Nieve intensa'], 77:['snow','Granizo fino'],
-    80:['rain','Chubascos débiles'], 81:['rain','Chubascos'], 82:['rain-heavy','Chubascos intensos'],
-    85:['snow','Chubascos de nieve'], 86:['snow','Chubascos de nieve intensos'],
-    95:['storm','Tormenta'], 96:['storm','Tormenta con granizo'], 99:['storm','Tormenta fuerte con granizo']
+    0:['despejado','Despejado',1], 1:['poco-nuboso','Poco nuboso',1], 2:['parcialmente-nublado','Parcialmente nublado',1],
+    3:['nublado','Nublado'], 45:['niebla','Niebla'], 48:['niebla-helada','Niebla helada'],
+    51:['llovizna-leve','Llovizna leve'], 53:['llovizna-moderada','Llovizna'], 55:['llovizna-intensa','Llovizna intensa'],
+    56:['llovizna-helada-leve','Llovizna helada'], 57:['llovizna-helada-intensa','Llovizna helada intensa'],
+    61:['lluvia-leve','Lluvia leve'], 63:['lluvia-moderada','Lluvia'], 65:['lluvia-intensa','Lluvia intensa'],
+    66:['lluvia-helada-leve','Lluvia helada'], 67:['lluvia-helada-intensa','Lluvia helada intensa'],
+    71:['nieve-leve','Nieve leve'], 73:['nieve-moderada','Nieve'], 75:['nieve-intensa','Nieve intensa'], 77:['granizo-leve','Granizo fino'],
+    80:['chaparrones-leves','Chaparrones leves',1], 81:['chaparrones-leves','Chaparrones',1], 82:['chaparrones-fuertes','Chaparrones fuertes',1],
+    85:['chubascos-de-nieve-leves','Chubascos de nieve',1], 86:['chubascos-de-nieve-fuertes','Chubascos de nieve fuertes',1],
+    95:['tormenta-con-lluvia','Tormenta'], 96:['tormenta-con-granizo','Tormenta con granizo'], 99:['tormenta-con-granizo-fuerte','Tormenta fuerte con granizo']
   };
   var DAY_NAMES = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
   var MONTHS = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 
   function iconFor(code, isDay){
-    var e = WMAP[code] || ['cloud','--'];
-    var name = e[0];
-    if(!isDay){
-      if(name === 'sun') name = 'moon';
-      else if(name === 'sun-cloud') name = 'moon-cloud';
-    }
-    return {icon:'i-' + name, name:name, label:e[1]};
+    var e = WMAP[code] || ['nublado','--'];
+    var name = e[0] + (e[2] ? (isDay ? '-dia' : '-noche') : '');
+    return {src:'iconos/' + name + '.svg', label:e[1]};
   }
   function round(n){ return Math.round(n); }
   function pad2(n){ return (n<10?'0':'')+n; }
@@ -603,8 +544,7 @@
 
     var cur = data.current;
     var ic = iconFor(cur.weather_code, cur.is_day === 1);
-    document.getElementById('curIconUse').setAttribute('href', '#' + ic.icon);
-    document.getElementById('curIconUse').parentNode.setAttribute('data-w', ic.name);
+    document.getElementById('curIcon').src = ic.src;
     document.getElementById('curTemp').textContent = round(cur.temperature_2m);
     document.getElementById('curCond').textContent = ic.label;
     document.getElementById('curFeels').textContent = 'Sensación térmica ' + round(cur.apparent_temperature) + '°';
@@ -632,7 +572,7 @@
       cell.className = 'hour-cell' + (k===0 ? ' now' : '');
       cell.innerHTML =
         '<div class="h-time">' + (k===0 ? 'Ahora' : pad2(h)+'h') + '</div>' +
-        '<svg class="wicon" data-w="' + hic.name + '"><use href="#' + hic.icon + '"></use></svg>' +
+        '<img class="wicon" src="' + hic.src + '" alt="">' +
         '<div class="h-temp">' + round(data.hourly.temperature_2m[idx]) + '°</div>' +
         '<div class="h-pop">' + (pop >= 20 ? pop + '%' : '') + '</div>';
       row.appendChild(cell);
@@ -659,7 +599,7 @@
       r.className = 'day-row' + (j===0 ? ' today' : '');
       r.innerHTML =
         '<div class="d-name">' + label + '</div>' +
-        '<svg class="wicon" data-w="' + dic.name + '"><use href="#' + dic.icon + '"></use></svg>' +
+        '<img class="wicon" src="' + dic.src + '" alt="">' +
         '<div class="d-pop">' + (dpop >= 20 ? dpop + '%' : '') + '</div>' +
         '<div class="d-temp">' +
           '<span class="t-min">' + round(tmin) + '°</span>' +
